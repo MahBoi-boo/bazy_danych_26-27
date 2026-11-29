@@ -1,0 +1,71 @@
+#zad1
+#1
+ALTER TABLE zadanie DROP CONSTRAINT IF EXISTS fk_zadanie_pracownik;
+ALTER TABLE projekt DROP CONSTRAINT IF EXISTS fk_projekt_menadzer_projektu;
+
+#2
+ALTER TABLE pracownik DROP CONSTRAINT IF EXISTS pracownik_pkey;
+
+#3
+ALTER TABLE pracownik ADD CONSTRAINT pracownik_pkey PRIMARY KEY (id_pracownika);
+
+#4
+ALTER TABLE zadanie
+ADD CONSTRAINT fk_zadanie_pracownik
+FOREIGN KEY (pracownik) REFERENCES pracownik(id_pracownika)
+ON DELETE SET NULL;
+
+ALTER TABLE projekt
+ADD CONSTRAINT fk_projekt_menadzer_projektu
+FOREIGN KEY (menadzer_projektu) REFERENCES pracownik(id_pracownika);
+
+
+#zad2
+#1
+ALTER TABLE zadanie ADD COLUMN godziny_szacowane INTEGER DEFAULT 8;
+
+#2
+UPDATE zadanie SET godziny_szacowane = 4 WHERE id_zadania = 1;
+UPDATE zadanie SET godziny_szacowane = 12 WHERE id_zadania = 2;
+UPDATE zadanie SET godziny_szacowane = 16 WHERE id_zadania = 3;
+
+#3
+ALTER TABLE zadanie ALTER COLUMN godziny_szacowane SET DEFAULT 6;
+
+#4
+INSERT INTO zadanie (nazwa, projekt) VALUES ('Zadanie testowe', 1);
+
+SELECT id_zadania, nazwa, godziny_szacowane
+FROM zadanie
+WHERE nazwa = 'Zadanie testowe';
+
+DELETE FROM zadanie WHERE nazwa = 'Zadanie testowe';
+
+
+#zad3
+#1
+ALTER TABLE projekt ADD COLUMN opis_kratki VARCHAR(50);
+
+#2
+ALTER TABLE projekt ALTER COLUMN opis_kratki TYPE VARCHAR(200);
+
+#3
+UPDATE projekt SET opis_kratki = 'MVP' WHERE id_projektu = 1;
+UPDATE projekt SET opis_kratki = 'pilne wdrożenie' WHERE id_projektu = 2;
+
+#4
+ALTER TABLE projekt DROP COLUMN opis_kratki;
+
+
+#zad4
+#1
+ALTER TABLE zadanie DROP CONSTRAINT IF EXISTS fk_zadanie_projekt;
+
+#2
+ALTER TABLE zadanie
+ADD CONSTRAINT fk_zadanie_projekt
+FOREIGN KEY (projekt) REFERENCES projekt(id_projektu)
+ON DELETE SET NULL;
+
+#3
+DELETE FROM projekt WHERE id_projektu = 1;
